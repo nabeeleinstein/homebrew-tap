@@ -13,6 +13,7 @@ class BloodPulp < Formula
   end
 
   def install
+    ENV["XDG_CACHE_HOME"] = buildpath.parent/"pulp-cache-#{Process.pid}"
     compiler = buildpath/".toolchain"
     resource("blood").stage do
       compiler.install Dir["*"]
